@@ -50,6 +50,23 @@
 </div>
 
 
+
+<div style="border:2px solid #2563eb; border-radius:12px; padding:14px; margin:18px auto; max-width:520px;">
+  <h2 style="margin:4px 0;">Add your own picture, video, or file &#128194;</h2>
+  <p style="text-align:left; font-size:.98rem; line-height:1.5;">
+    <b>Step 1:</b> Pick your file here first — you see it, and the page grabs its name for you.<br>
+    <b>Step 2:</b> Tap the blue button — it opens YOUR GitHub upload spot. Pick the same file there and tap <b>Commit changes</b>. It lives in your site forever, no expiry.<br>
+    <b>Step 3:</b> Come back here and tap <b>Make QR for my file</b>.
+  </p>
+  <input type="file" id="picker" style="font-size:1rem; color:#fff; max-width:100%;">
+  <div id="preview" style="margin:10px 0;"></div>
+  <div class="row">
+    <a href="https://github.com/johnny5games/Blockcraft/upload/main/gotcha" target="_blank" rel="noopener"><button class="blue" type="button">Open my upload spot</button></a>
+  </div>
+  <textarea id="fname" placeholder="Your file name will land here (example: surprise.jpg)" style="height:48px;"></textarea>
+  <div class="row"><button onclick="fileQR()">Make QR for my file</button></div>
+</div>
+
 <div style="border:2px dashed #e33; border-radius:12px; padding:14px; margin:18px auto; max-width:520px;">
   <h2 style="margin:4px 0;">Surprise mode &#128064;</h2>
   <p class="sub" style="color:#ddd;">A picture Roxy (or the girls) has NOT seen — she only sees it when she scans.</p>
@@ -66,6 +83,22 @@
 
 <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
 <script>
+  document.getElementById('picker').addEventListener('change', function(e){
+    var f = e.target.files[0];
+    if(!f) return;
+    document.getElementById('fname').value = f.name;
+    var url = URL.createObjectURL(f);
+    var pv = document.getElementById('preview');
+    if(f.type.indexOf('image/') === 0) pv.innerHTML = '<img src="' + url + '" style="max-width:100%; border-radius:10px;">';
+    else if(f.type.indexOf('video/') === 0) pv.innerHTML = '<video src="' + url + '" controls style="max-width:100%; border-radius:10px;"></video>';
+    else pv.innerHTML = '<p style="color:#ddd;">File picked: ' + f.name + '</p>';
+  });
+  function fileQR(){
+    var name = document.getElementById('fname').value.trim();
+    if(!name){ alert('Pick a file first, or type its name'); return; }
+    document.getElementById('link').value = 'https://johnny5games.github.io/Blockcraft/gotcha/' + encodeURIComponent(name);
+    makeQR();
+  }
   function surpriseQR(){
     var t = document.getElementById('drivelink').value.trim();
     var m = t.match(/\/file\/d\/([^/]+)/) || t.match(/[?&]id=([^&]+)/);
