@@ -49,10 +49,30 @@
   <button class="blue" id="dl" style="display:none;" onclick="downloadQR()">Save QR as picture</button>
 </div>
 
+
+<div style="border:2px dashed #e33; border-radius:12px; padding:14px; margin:18px auto; max-width:520px;">
+  <h2 style="margin:4px 0;">Surprise mode &#128064;</h2>
+  <p class="sub" style="color:#ddd;">A picture Roxy (or the girls) has NOT seen — she only sees it when she scans.</p>
+  <p style="text-align:left; font-size:.98rem; line-height:1.5;">
+    1. Open your <b>Google Drive</b> app and upload the picture.<br>
+    2. Tap the picture, tap <b>Share</b>, set it to <b>"Anyone with the link"</b>, and <b>Copy link</b>.<br>
+    3. Paste that link below and tap the button — this page turns it into a picture-only link and makes your QR. Roxy never sees the picture till she scans it.
+  </p>
+  <textarea id="drivelink" placeholder="Paste the Google Drive link here" style="height:56px;"></textarea>
+  <div class="row"><button onclick="surpriseQR()">Convert &amp; make surprise QR</button></div>
+</div>
+
 <p class="sub">Want a NEW page with your own picture in it? Send the picture to Roxy — she puts it in your site and hands you the QR. Free, always.</p>
 
 <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
 <script>
+  function surpriseQR(){
+    var t = document.getElementById('drivelink').value.trim();
+    var m = t.match(/\/file\/d\/([^/]+)/) || t.match(/[?&]id=([^&]+)/);
+    if(!m){ alert('That does not look like a Drive share link — copy it from the Drive app Share button'); return; }
+    document.getElementById('link').value = 'https://drive.google.com/uc?export=view&id=' + m[1];
+    makeQR();
+  }
   function setLink(u){ document.getElementById('link').value = u; makeQR(); }
   function makeQR(){
     var text = document.getElementById('link').value.trim();
