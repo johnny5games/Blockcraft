@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Johnny's QR Maker</title>
+<style>
+  body { margin:0; background:#141414; color:#fff; font-family: Arial, sans-serif; text-align:center; padding:18px 14px 40px; }
+  h1 { font-size:1.5rem; margin:6px 0 2px; }
+  p.sub { color:#bbb; margin:2px 0 16px; font-size:.95rem; }
+  textarea { width:100%; max-width:520px; height:74px; font-size:1rem; padding:10px; border-radius:10px; border:2px solid #444; background:#1e1e1e; color:#fff; box-sizing:border-box; }
+  .row { margin:14px 0; }
+  button { font-size:1.05rem; padding:12px 22px; margin:5px; border:0; border-radius:10px; background:#e33; color:#fff; font-weight:bold; }
+  button.blue { background:#2563eb; }
+  select { font-size:1rem; padding:10px; border-radius:8px; }
+  canvas { background:#fff; padding:10px; border-radius:12px; max-width:86vw; height:auto; }
+  .quick button { background:#333; font-size:.95rem; padding:10px 14px; }
+  a { color:#7db4ff; }
+</style>
+</head>
+<body>
+<h1>Johnny's QR Maker &#10084;&#65038;&#8205;&#128293;</h1>
+<p class="sub">Free forever. No accounts, no paywall. Paste a link, make a code, save it.</p>
+
+<textarea id="link" placeholder="Paste a link here — a picture page, a video, anything"></textarea>
+
+<div class="row quick">
+  <div style="margin-bottom:6px;color:#bbb;">Quick picks (your gotcha pages):</div>
+  <button onclick="setLink('https://johnny5games.github.io/Blockcraft/gotcha/finger/')">Ape finger</button>
+  <button onclick="setLink('https://johnny5games.github.io/Blockcraft/gotcha/roxy-finger/')">Roxy finger</button>
+</div>
+
+<div class="row">
+  Size:
+  <select id="size">
+    <option value="512">Medium</option>
+    <option value="1024" selected>Large</option>
+    <option value="2048">Extra large</option>
+  </select>
+</div>
+
+<div class="row">
+  <button onclick="makeQR()">Make my QR code</button>
+</div>
+
+<div class="row"><canvas id="qr" width="1024" height="1024" style="display:none;"></canvas></div>
+
+<div class="row">
+  <button class="blue" id="dl" style="display:none;" onclick="downloadQR()">Save QR as picture</button>
+</div>
+
+<p class="sub">Want a NEW page with your own picture in it? Send the picture to Roxy — she puts it in your site and hands you the QR. Free, always.</p>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+<script>
+  function setLink(u){ document.getElementById('link').value = u; makeQR(); }
+  function makeQR(){
+    var text = document.getElementById('link').value.trim();
+    if(!text){ alert('Paste a link first'); return; }
+    var size = parseInt(document.getElementById('size').value, 10);
+    var c = document.getElementById('qr');
+    c.width = size; c.height = size;
+    QRCode.toCanvas(c, text, { width: size, margin: 2 }, function(err){
+      if(err){ alert('That link would not make a code: ' + err); return; }
+      c.style.display = 'inline-block';
+      document.getElementById('dl').style.display = 'inline-block';
+    });
+  }
+  function downloadQR(){
+    var c = document.getElementById('qr');
+    var a = document.createElement('a');
+    a.download = 'my-qr-code.png';
+    a.href = c.toDataURL('image/png');
+    a.click();
+  }
+</script>
+</body>
+</html>
